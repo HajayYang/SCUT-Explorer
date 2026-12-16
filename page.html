@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>鲤工漫游 · 华南理工大学大学城校区</title>
+<link rel="icon" href="data:,">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="ic-loc" viewBox="0 0 24 24"><path d="M20 10c0 5.8-8 12-8 12S4 15.8 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+<symbol id="ic-map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24"><path d="M5.5 20V4a2 2 0 0 1 2-2h12a1 1 0 0 1 1 1v14.5h-13a2 2 0 0 0 0 4H21M19 18v3M3 6h4m-4 5h4"/><path d="m14 5 1.2 2.4 2.6.4-1.9 1.9.4 2.6-2.3-1.2-2.4 1.2.5-2.6-1.9-1.9 2.6-.4Z" fill="currentColor" stroke-width=".7"/></symbol>
+<symbol id="ic-sound" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3ZM16 9a4.5 4.5 0 0 1 0 6M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="ic-mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2ZM16 10l5 5m0-5-5 5"/></symbol>
+<symbol id="ic-camera" viewBox="0 0 24 24"><path d="M3.9 6H7l2-3h6l2 3h3.1A2 2 0 0 1 22 8v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/><path d="M18 9h.5"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3.1 3.1 0 1 1 4.1 3c-.9.4-1.1.9-1.1 1.9M12 17.3h.01"/></symbol>
+<symbol id="ic-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="ic-mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/></symbol>
+<symbol id="ic-stamp" viewBox="0 0 24 24"><path d="M5 13h14l2 5H3Zm4.6-.2.5-4.3C7.6 5 8.8 2 12 2s4.4 3 1.9 6.5l.5 4.3M5 21h14"/></symbol>
+<symbol id="ic-fish" viewBox="0 0 32 24"><path d="M22 10Q13-2 2 12q11 14 20 2l8 6q-3-8 0-16Z" fill="#ff9d4e" stroke="#ffda81" stroke-width="1.6"/><path d="M11 5a12 12 0 0 1 0 14Q2 13 3 12T11 5M16 6q4 6 0 12l3-2q3-4 0-8Z" stroke="none" fill="#fff6db"/><circle cx="8" cy="11" r="1.45" fill="#21475b" stroke="none"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24"><path d="m4 12 6 6L21 6"/></symbol>
+<symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8m-16-1v11h14V10m-9 11v-7h4v7"/></symbol>
+<symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+<symbol id="ic-jump" viewBox="0 0 24 24"><path d="m5 10 7-7 7 7m-7-7v14M5 21h14"/></symbol>
+<symbol id="ic-run" viewBox="0 0 24 24"><circle cx="16" cy="4" r="2"/><path d="m6 11 2-4 5-.1-2 7 5 1-1 6m-5-7-3 5H2m11-12 3 4h5"/></symbol>
+<symbol id="ic-arrow" viewBox="0 0 24 24"><path d="m4 12 16 0m-6-6 6 6-6 6"/></symbol>
+</defs></svg>
+<canvas id="game" tabindex="0" aria-label="鲤工漫游，第三人称校园游戏"></canvas>
+<section id="hud">
+ <button id="perspective" title="行人 / 跟随 (P)" aria-label="切换行人视角或跟随视角">切换视角 <kbd>P</kbd></button>
+ <header>
+   <button id="identity" class="paper" title="校园地图 (M)">
+    <img id="logo" src="#SCHOOL_LOGO#" alt="鲤工漫游标志">
+    <span><strong>华南理工大学</strong><small><svg><use href="#ic-loc"/></svg>大学城校区<i></i><b id="area">校门</b></small></span>
+   </button>
+   <button id="progress" title="集章手册 (B)" class="glass">
+    <svg class="seal"><use href="#ic-stamp"/></svg>校园集章 <span><b id="count">0</b> / 6</span><i></i>
+    <svg class="fish"><use href="#ic-fish"/></svg><span><b id="num">0</b> / 12</span>
+   </button>
+ </header>
+ <nav>
+   <button id="track" class="round" title="环场冲刺 (T)" aria-label="环场冲刺"><svg><use href="#ic-run"/></svg></button>
+   <button id="book" class="round" title="集章手册 (B)" aria-label="集章手册"><svg><use href="#ic-book"/></svg></button>
+   <button id="photo" class="round" title="拍明信片 (C)" aria-label="拍明信片"><svg><use href="#ic-camera"/></svg></button>
+   <button id="sound" class="round" title="开启声音 (V)" aria-label="切换声音"><svg><use href="#ic-mute"/></svg></button>
+   <button id="help" class="round" title="玩法与设置 (H)" aria-label="玩法与设置"><svg><use href="#ic-help"/></svg></button>
+ </nav>
+ <button id="mini" aria-label="校园地图" title="校园地图 (M)"><canvas width="384" height="384" id="miniCanvas"></canvas><span class="north">N</span><span class="mapkey"><svg><use href="#ic-map"/></svg><span>M</span></span></button>
+ <div id="keys" class="glass"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动</span><span><kbd>Shift</kbd> 奔跑</span><span><kbd>空格</kbd> 跳跃</span><span><svg><use href="#ic-mouse"/></svg> 拖动视角</span></div>
+ <div id="touch"><div id="stick"><div></div></div><button class="round" id="sprint" aria-label="奔跑"><svg><use href="#ic-run"/></svg></button><button class="round" id="jump" aria-label="跳跃"><svg><use href="#ic-jump"/></svg></button></div>
+ <button id="guide" aria-label="目标地点，打开地图"><span class="glass"><em id="destination"></em><b id="distance"></b></span><div id="pin"><svg><use href="#ic-stamp"/></svg></div></button>
+ <button id="stamp" hidden><kbd>E</kbd><span></span><svg><use href="#ic-stamp"/></svg></button>
+ <div id="toast" role="status"></div>
+ <div id="landmarks"></div>
+ <div id="flightTools" class="glass">
+   <button id="closer" aria-label="拉近">＋</button>
+   <button id="farther" aria-label="拉远">－</button>
+   <button id="labels">隐藏地名</button>
+   <button id="land" class="paper">返回地面</button>
+ </div>
+ <div id="race">
+  <div class="paper scoreboard"><div><b>环场冲刺</b><span>★ <b id="racepoints">0 / 17</b></span><strong id="racetime">0.00 s</strong></div><div class="meter"><div id="racebar"></div></div></div>
+  <button id="quit" class="round" aria-label="退出挑战" title="退出挑战 (Esc)"><svg><use href="#ic-close"/></svg></button>
+  <b id="racecount">3</b><strong id="racehint"></strong>
+  <div class="racekeys">
+   <button class="paper" id="left"><kbd>A</kbd><svg><use href="#ic-arrow"/></svg></button>
+   <button class="paper" id="right"><kbd>D</kbd><svg><use href="#ic-arrow"/></svg></button>
+   <button class="paper" id="leap"><kbd>空格</kbd> 跳跃 <svg><use href="#ic-jump"/></svg></button>
+  </div>
+ </div>
+</section>
+<dialog id="panel"><div id="content"></div><button id="close" class="round" title="关闭 (Esc)" aria-label="关闭"><svg><use href="#ic-close"/></svg></button></dialog>
+<div id="load"><strong>鲤工漫游</strong><span>正在走进大学城校区…</span></div>
+<script>/*GAME*/</script>
+</body>
+</html>

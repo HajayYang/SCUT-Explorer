@@ -1,0 +1,14 @@
+node_modules/
+*.log
+checks/*.jpg
+checks/*.png
+checks/*.webp
+*.zip
+*.tmp
+.env*
+.DS_Store
+Thumbs.db
+assets/
+reference/
+index-local.html
+

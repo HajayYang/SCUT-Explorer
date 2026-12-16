@@ -1,0 +1,17 @@
+{
+  "name": "ligong-campus-roam",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node checks/capture.mjs",
+    "gallery": "node checks/capture.mjs --gallery && node build.mjs",
+    "test": "node checks/play.mjs && node checks/play.mjs sprint"
+  },
+  "dependencies": {
+    "esbuild": "^0.25.10",
+    "playwright-core": "^1.56.1",
+    "three": "^0.180.0"
+  },
+  "license": "MIT"
+}
